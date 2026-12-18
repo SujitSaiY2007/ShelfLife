@@ -12,12 +12,14 @@ export interface Client {
   request(method: string, path: string, options?: { key?: string; body?: unknown; raw?: string }): Promise<{ status: number; body: any; type: string | null }>;
 }
 
+/** Tests run on a fixed day, so expiry dates are stable. */
+export const TODAY = '2026-12-18';
 export const HOME = 'home-key';
 export const NEIGHBOUR = 'neighbour-key';
 export const KEYS = `${HOME}:home,${NEIGHBOUR}:neighbour`;
 
 export async function startApp(options: AppOptions = {}): Promise<Client> {
-  const server = createApp({ keys: KEYS, ...options });
+  const server = createApp({ keys: KEYS, now: () => new Date(`${TODAY}T15:30:00Z`), ...options });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   servers.push(server);
   const { port } = server.address() as AddressInfo;

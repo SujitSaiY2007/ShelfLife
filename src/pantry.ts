@@ -14,6 +14,8 @@ export interface NewItem {
   expiresOn: string;
 }
 
+export const MAX_ITEMS = 200;
+
 export class PantryStore {
   private readonly pantries = new Map<string, Map<string, Item>>();
   private nextId = 1;
@@ -28,6 +30,7 @@ export class PantryStore {
   }
 
   add(pantry: string, input: NewItem): Item {
+    if (this.itemsOf(pantry).size >= MAX_ITEMS) throw new HttpError(409, 'Pantry is full');
     const item: Item = { id: String(this.nextId++), ...input };
     this.itemsOf(pantry).set(item.id, item);
     return item;
