@@ -4,16 +4,40 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: write        # TraceLoop saves reports on the traceloop-data branch
+  pull-requests: write   # TraceLoop keeps one comment on each PR
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
-    name: Tests
+    name: Tests + TraceLoop
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0          # TraceLoop needs history to see what the PR changed
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      - name: Tests (each names the promise it proves)
+        run: npm run test:junit
+      - name: Mutation evidence (StrykerJS)
+        if: ${{ !cancelled() }}
+        run: npm run mutation
+        continue-on-error: true
+      - name: TraceLoop
+        uses: SujitSaiY2007/TraceLoop@main
+        if: ${{ !cancelled() }}
+        with:
+          title: ShelfLife promises
+          junit: reports/junit.xml
+          mutation: reports/mutation/mutation.json
+          block-on-weak: 'true'                         # a touched promise must be proven, not just passing
+          llm-api-key: ${{ secrets.GEMINI_API_KEY }}   # optional: AI explainer (advice only)
