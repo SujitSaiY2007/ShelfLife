@@ -86,5 +86,23 @@
     "sha": "6438d880f48fbbf8488c95e8b333710b4c1459ce",
     "branch": "main",
     "event": "push"
+  },
+  {
+    "file": "reports/2026-12-18T12-59-35-104Z-6f24a79.json",
+    "generatedAt": "2026-12-18T12:59:35.104Z",
+    "kept": 10,
+    "total": 18,
+    "byStatus": {
+      "verified": 10,
+      "weak": 0,
+      "failing": 0,
+      "untested": 8,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "6f24a79f8025ed23a768182fc8a08a8cf87d6d30",
+    "branch": "claude/project-thread-xvdxti",
+    "pr": 4,
+    "event": "pull_request"
   }
 ]
