@@ -13,7 +13,7 @@ export function parseKeys(spec: string | undefined): Map<string, string> {
 
 export function pantryFor(keys: Map<string, string>, header: string | string[] | undefined): string {
   const key = Array.isArray(header) ? header[0] : header;
-  const pantry = key === undefined ? undefined : keys.get(key);
+  const pantry = keys.get(key as string); // a missing header is undefined, which no key matches
   if (pantry === undefined) throw new HttpError(401, 'Missing or unknown API key');
   return pantry;
 }

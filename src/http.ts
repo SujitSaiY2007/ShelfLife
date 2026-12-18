@@ -14,7 +14,6 @@ export async function readJson(req: IncomingMessage): Promise<unknown> {
   const chunks: Buffer[] = [];
   for await (const chunk of req) chunks.push(chunk as Buffer);
   const text = Buffer.concat(chunks).toString('utf8');
-  if (text.trim() === '') return {};
   try {
     return JSON.parse(text);
   } catch {
@@ -23,9 +22,6 @@ export async function readJson(req: IncomingMessage): Promise<unknown> {
 }
 
 export function send(res: ServerResponse, status: number, body?: unknown): void {
-  if (body === undefined) {
-    res.writeHead(status).end();
-    return;
-  }
+  // JSON.stringify(undefined) is undefined, so a 204 goes out with no body.
   res.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(body));
 }

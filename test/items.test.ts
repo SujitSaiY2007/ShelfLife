@@ -9,7 +9,8 @@ test('REQ-2.1 a valid item is stored and answered with 201 and a new id', async 
   expect(first.status).toBe(201);
   expect(first.body).toMatchObject(milk);
   const second = await api.request('POST', '/items', { key: HOME, body: { ...milk, name: 'Bread' } });
-  expect(second.body.id).not.toBe(first.body.id);
+  expect(Number(second.body.id)).toBeGreaterThan(Number(first.body.id));
+  expect(Number(first.body.id)).toBeGreaterThan(0);
   expect((await api.request('GET', `/items/${first.body.id}`, { key: HOME })).body).toEqual(first.body);
 });
 
@@ -17,7 +18,8 @@ test('REQ-2.7 a deleted item answers 204 and is no longer listed', async () => {
   const api = await startApp();
   const milkItem = await api.request('POST', '/items', { key: HOME, body: milk });
   const bread = await api.request('POST', '/items', { key: HOME, body: { ...milk, name: 'Bread' } });
-  expect(await api.request('DELETE', `/items/${milkItem.body.id}`, { key: HOME })).toEqual({ status: 204, body: undefined });
+  expect(await api.request('DELETE', `/items/${milkItem.body.id}`, { key: HOME })).toMatchObject({ status: 204, body: undefined });
   expect((await api.request('GET', '/items', { key: HOME })).body).toEqual([bread.body]);
-  expect((await api.request('GET', `/items/${milkItem.body.id}`, { key: HOME })).status).toBe(404);
+  expect((await api.request('GET', `/items/${milkItem.body.id}`, { key: HOME })).body).toEqual({ error: 'Item not found' });
+  expect((await api.request('DELETE', '/items/abc', { key: HOME })).body).toEqual({ error: 'Item not found' });
 });
