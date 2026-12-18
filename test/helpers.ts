@@ -9,26 +9,30 @@ afterEach(() => {
 });
 
 export interface Client {
-  request(method: string, path: string, options?: { key?: string; body?: unknown }): Promise<{ status: number; body: any }>;
+  request(method: string, path: string, options?: { key?: string; body?: unknown; raw?: string }): Promise<{ status: number; body: any; type: string | null }>;
 }
 
+export const HOME = 'home-key';
+export const NEIGHBOUR = 'neighbour-key';
+export const KEYS = `${HOME}:home,${NEIGHBOUR}:neighbour`;
+
 export async function startApp(options: AppOptions = {}): Promise<Client> {
-  const server = createApp(options);
+  const server = createApp({ keys: KEYS, ...options });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   servers.push(server);
   const { port } = server.address() as AddressInfo;
   return {
-    async request(method, path, { key, body } = {}) {
+    async request(method, path, { key, body, raw }: { key?: string; body?: unknown; raw?: string } = {}) {
       const headers: Record<string, string> = {};
       if (key !== undefined) headers['x-api-key'] = key;
       if (body !== undefined) headers['content-type'] = 'application/json';
       const res = await fetch(`http://127.0.0.1:${port}${path}`, {
         method,
         headers,
-        body: body === undefined ? undefined : JSON.stringify(body),
+        body: raw ?? (body === undefined ? undefined : JSON.stringify(body)),
       });
       const text = await res.text();
-      return { status: res.status, body: text ? JSON.parse(text) : undefined };
+      return { status: res.status, body: text ? JSON.parse(text) : undefined, type: res.headers.get('content-type') };
     },
   };
 }
