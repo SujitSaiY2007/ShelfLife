@@ -51,5 +51,23 @@
     "branch": "claude/project-thread-xvdxti",
     "pr": 3,
     "event": "pull_request"
+  },
+  {
+    "file": "reports/2026-12-18T12-57-09-384Z-bfbf01c.json",
+    "generatedAt": "2026-12-18T12:57:09.384Z",
+    "kept": 5,
+    "total": 18,
+    "byStatus": {
+      "verified": 5,
+      "weak": 0,
+      "failing": 0,
+      "untested": 13,
+      "reverify": 0
+    },
+    "gatePassed": true,
+    "sha": "bfbf01ceaa4716878b4564927ff2936e5405ffd3",
+    "branch": "claude/project-thread-xvdxti",
+    "pr": 3,
+    "event": "pull_request"
   }
 ]

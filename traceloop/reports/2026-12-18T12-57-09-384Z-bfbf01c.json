@@ -1,0 +1,2354 @@
+{
+  "schema": "traceloop/report@1",
+  "generatedAt": "2026-12-18T12:57:09.384Z",
+  "tool": {
+    "name": "traceloop",
+    "version": "0.1.0"
+  },
+  "run": {
+    "repo": "SujitSaiY2007/ShelfLife",
+    "sha": "bfbf01ceaa4716878b4564927ff2936e5405ffd3",
+    "ref": "refs/pull/3/merge",
+    "branch": "claude/project-thread-xvdxti",
+    "pr": 3,
+    "event": "pull_request",
+    "baseSha": "d07f4a55a27d49296b7a6090be179c2db31f3a90"
+  },
+  "summary": {
+    "total": 18,
+    "kept": 5,
+    "byStatus": {
+      "verified": 5,
+      "weak": 0,
+      "failing": 0,
+      "untested": 13,
+      "reverify": 0
+    },
+    "touched": 5
+  },
+  "gate": {
+    "passed": true,
+    "blocking": [],
+    "notBlocking": [
+      {
+        "id": "REQ-2.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.3",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.4",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.5",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.6",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.1",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.3",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.4",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.5",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.1",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.3",
+        "status": "untested"
+      }
+    ],
+    "blockOnWeak": true
+  },
+  "mutation": {
+    "available": true,
+    "mutants": 111,
+    "killed": 109,
+    "survived": 1,
+    "noCoverage": 1,
+    "score": 98.2
+  },
+  "ai": {
+    "enabled": false,
+    "reason": "no API key, so the AI explainer was skipped",
+    "answers": 0,
+    "fromCache": 0,
+    "citations": 0,
+    "citationsOk": 0
+  },
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "title": "Keep each pantry private",
+      "why": "a household's pantry is its own. Nobody should read or change another household's items.",
+      "criteria": [
+        "REQ-1.1",
+        "REQ-1.2",
+        "REQ-1.3"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "title": "Add and remove items",
+      "why": "the pantry list must stay clean, so bad input is refused with a clear reason.",
+      "criteria": [
+        "REQ-2.1",
+        "REQ-2.2",
+        "REQ-2.3",
+        "REQ-2.4",
+        "REQ-2.5",
+        "REQ-2.6",
+        "REQ-2.7"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "title": "Warn before food expires",
+      "why": "the point of ShelfLife is to use food before it goes off.",
+      "criteria": [
+        "REQ-3.1",
+        "REQ-3.2",
+        "REQ-3.3",
+        "REQ-3.4",
+        "REQ-3.5"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "title": "Use up items",
+      "why": "the pantry should match what is really on the shelf.",
+      "criteria": [
+        "REQ-4.1",
+        "REQ-4.2",
+        "REQ-4.3"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "REQ-1.1",
+      "requirementId": "REQ-1",
+      "text": "WHEN a request has no `x-api-key` header or an unknown key, THE SYSTEM SHALL respond 401 and change nothing.",
+      "line": 20,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "x-api-key"
+        },
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "401"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+          "name": "REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+          "outcome": "passed",
+          "assertions": 4,
+          "file": "test/auth.test.ts",
+          "startLine": 7,
+          "endLine": 13,
+          "assertionLines": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "key": "test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+          "name": "REQ-1.1 only well-formed key:pantry pairs become keys",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "test/auth.test.ts",
+          "startLine": 15,
+          "endLine": 18,
+          "assertionLines": [
+            16,
+            17
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/app.ts",
+          "lines": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        {
+          "file": "src/auth.ts",
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "file": "src/http.ts",
+          "lines": [
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "file": "src/pantry.ts",
+          "lines": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing\" passed with 4 real assertions",
+          "at": "test/auth.test.ts:7"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-1.1 only well-formed key:pantry pairs become keys\" passed with 2 real assertions",
+          "at": "test/auth.test.ts:15"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 16 of the 66 mutants they ran"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing\" changed",
+        "test \"REQ-1.1 only well-formed key:pantry pairs become keys\" changed",
+        "code it runs changed (src/app.ts)"
+      ],
+      "blocking": false
+    },
+    {
+      "id": "REQ-1.2",
+      "requirementId": "REQ-1",
+      "text": "WHEN a request uses a valid key, THE SYSTEM SHALL only read and change the items of that key's pantry.",
+      "line": 21,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "condition",
+          "value": "only"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
+          "name": "REQ-1.2 a valid key only sees and changes its own pantry",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "test/auth.test.ts",
+          "startLine": 20,
+          "endLine": 28,
+          "assertionLines": [
+            25,
+            27
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/app.ts",
+          "lines": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        {
+          "file": "src/auth.ts",
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "file": "src/http.ts",
+          "lines": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "file": "src/pantry.ts",
+          "lines": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-1.2 a valid key only sees and changes its own pantry\" passed with 2 real assertions",
+          "at": "test/auth.test.ts:20"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 19 of the 71 mutants they ran"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"REQ-1.2 a valid key only sees and changes its own pantry\" changed",
+        "code it runs changed (src/app.ts)"
+      ],
+      "blocking": false
+    },
+    {
+      "id": "REQ-1.3",
+      "requirementId": "REQ-1",
+      "text": "WHEN a request names an item id that belongs to another pantry, THE SYSTEM SHALL respond 404.",
+      "line": 22,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "404"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
+          "name": "REQ-1.3 another pantry's item id answers 404",
+          "outcome": "passed",
+          "assertions": 3,
+          "file": "test/auth.test.ts",
+          "startLine": 30,
+          "endLine": 37,
+          "assertionLines": [
+            34,
+            35,
+            36
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/app.ts",
+          "lines": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        {
+          "file": "src/auth.ts",
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "file": "src/http.ts",
+          "lines": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "file": "src/pantry.ts",
+          "lines": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            41,
+            42,
+            43,
+            44,
+            45,
+            47,
+            48,
+            49,
+            50
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-1.3 another pantry's item id answers 404\" passed with 3 real assertions",
+          "at": "test/auth.test.ts:30"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 19 of the 95 mutants they ran"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"REQ-1.3 another pantry's item id answers 404\" changed",
+        "code it runs changed (src/app.ts)"
+      ],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.1",
+      "requirementId": "REQ-2",
+      "text": "WHEN a valid item with a name, quantity and expiry date is posted, THE SYSTEM SHALL store it and respond 201 with the item and a new id.",
+      "line": 27,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "201"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
+          "name": "REQ-2.1 a valid item is stored and answered with 201 and a new id",
+          "outcome": "passed",
+          "assertions": 5,
+          "file": "test/items.test.ts",
+          "startLine": 6,
+          "endLine": 15,
+          "assertionLines": [
+            9,
+            10,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/app.ts",
+          "lines": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        {
+          "file": "src/auth.ts",
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "file": "src/http.ts",
+          "lines": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "file": "src/pantry.ts",
+          "lines": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            41,
+            42,
+            43,
+            44,
+            45
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-2.1 a valid item is stored and answered with 201 and a new id\" passed with 5 real assertions",
+          "at": "test/items.test.ts:6"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 19 of the 80 mutants they ran"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"REQ-2.1 a valid item is stored and answered with 201 and a new id\" changed",
+        "code it runs changed (src/app.ts)"
+      ],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.2",
+      "requirementId": "REQ-2",
+      "text": "WHEN an item name is empty or longer than 60 characters after trimming, THE SYSTEM SHALL respond 400 with \"Name must be 1 to 60 characters\".",
+      "line": 28,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Name must be 1 to 60 characters"
+        },
+        {
+          "kind": "comparator",
+          "value": "longer than"
+        },
+        {
+          "kind": "comparator",
+          "value": "after"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "60"
+        },
+        {
+          "kind": "unit",
+          "value": "character"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.3",
+      "requirementId": "REQ-2",
+      "text": "WHEN a quantity is not a whole number from 1 to 99, THE SYSTEM SHALL respond 400 with \"Quantity must be a whole number from 1 to 99\".",
+      "line": 29,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Quantity must be a whole number from 1 to 99"
+        },
+        {
+          "kind": "negation",
+          "value": "not"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "1"
+        },
+        {
+          "kind": "number",
+          "value": "99"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.4",
+      "requirementId": "REQ-2",
+      "text": "WHEN an expiry date is not a real calendar date in YYYY-MM-DD form, THE SYSTEM SHALL respond 400 with \"Expiry date must be a real date (YYYY-MM-DD)\".",
+      "line": 30,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Expiry date must be a real date (YYYY-MM-DD)"
+        },
+        {
+          "kind": "negation",
+          "value": "not"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.5",
+      "requirementId": "REQ-2",
+      "text": "WHEN an expiry date is more than 1095 days after today, THE SYSTEM SHALL respond 400 with \"Expiry date is too far ahead\".",
+      "line": 31,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Expiry date is too far ahead"
+        },
+        {
+          "kind": "comparator",
+          "value": "more than"
+        },
+        {
+          "kind": "comparator",
+          "value": "after"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "1095"
+        },
+        {
+          "kind": "unit",
+          "value": "day"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.6",
+      "requirementId": "REQ-2",
+      "text": "WHEN a pantry already holds 200 items, THE SYSTEM SHALL refuse a new item with 409 and \"Pantry is full\".",
+      "line": 32,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Pantry is full"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "200"
+        },
+        {
+          "kind": "unit",
+          "value": "item"
+        },
+        {
+          "kind": "number",
+          "value": "409"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.7",
+      "requirementId": "REQ-2",
+      "text": "WHEN an item is deleted, THE SYSTEM SHALL respond 204 and stop listing it.",
+      "line": 33,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "204"
+        }
+      ],
+      "status": "verified",
+      "reasons": [
+        "every linked test passed and no evidence check found a problem"
+      ],
+      "tests": [
+        {
+          "key": "test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
+          "name": "REQ-2.7 a deleted item answers 204 and is no longer listed",
+          "outcome": "passed",
+          "assertions": 4,
+          "file": "test/items.test.ts",
+          "startLine": 17,
+          "endLine": 25,
+          "assertionLines": [
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      ],
+      "code": [
+        {
+          "file": "src/app.ts",
+          "lines": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        {
+          "file": "src/auth.ts",
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "file": "src/http.ts",
+          "lines": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "file": "src/pantry.ts",
+          "lines": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            41,
+            42,
+            43,
+            44,
+            45,
+            47,
+            48,
+            49,
+            50
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-2.7 a deleted item answers 204 and is no longer listed\" passed with 4 real assertions",
+          "at": "test/items.test.ts:17"
+        },
+        {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "its tests caught 33 of the 101 mutants they ran"
+        }
+      ],
+      "touched": true,
+      "touchReasons": [
+        "test \"REQ-2.7 a deleted item answers 204 and is no longer listed\" changed",
+        "code it runs changed (src/app.ts)"
+      ],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.1",
+      "requirementId": "REQ-3",
+      "text": "WHEN an item's expiry date is before today, THE SYSTEM SHALL give it the status \"expired\".",
+      "line": 38,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "expired"
+        },
+        {
+          "kind": "comparator",
+          "value": "before"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.2",
+      "requirementId": "REQ-3",
+      "text": "WHEN an item expires today or within the next 3 days, THE SYSTEM SHALL give it the status \"expiring\".",
+      "line": 39,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "expiring"
+        },
+        {
+          "kind": "comparator",
+          "value": "within"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "3"
+        },
+        {
+          "kind": "unit",
+          "value": "day"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.3",
+      "requirementId": "REQ-3",
+      "text": "WHEN an item expires more than 3 days after today, THE SYSTEM SHALL give it the status \"fresh\".",
+      "line": 40,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "fresh"
+        },
+        {
+          "kind": "comparator",
+          "value": "more than"
+        },
+        {
+          "kind": "comparator",
+          "value": "after"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "3"
+        },
+        {
+          "kind": "unit",
+          "value": "day"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.4",
+      "requirementId": "REQ-3",
+      "text": "WHEN the expiring list is requested with `days` from 0 to 30, THE SYSTEM SHALL list the items that expire from today to that many days ahead, soonest first.",
+      "line": 41,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "days"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "0"
+        },
+        {
+          "kind": "number",
+          "value": "30"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.5",
+      "requirementId": "REQ-3",
+      "text": "WHEN the expiring list is requested with `days` outside 0 to 30 or not a whole number, THE SYSTEM SHALL respond 400.",
+      "line": 42,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "days"
+        },
+        {
+          "kind": "negation",
+          "value": "not"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "0"
+        },
+        {
+          "kind": "number",
+          "value": "30"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.1",
+      "requirementId": "REQ-4",
+      "text": "WHEN some of an item is used, THE SYSTEM SHALL lower its quantity by the amount used.",
+      "line": 47,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.2",
+      "requirementId": "REQ-4",
+      "text": "WHEN the amount used equals the quantity left, THE SYSTEM SHALL remove the item.",
+      "line": 48,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.3",
+      "requirementId": "REQ-4",
+      "text": "WHEN the amount used is more than the quantity left or less than 1, THE SYSTEM SHALL respond 400 and leave the quantity unchanged.",
+      "line": 49,
+      "meaning": [
+        {
+          "kind": "comparator",
+          "value": "more than"
+        },
+        {
+          "kind": "comparator",
+          "value": "or less"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "1"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "req:REQ-1",
+        "type": "requirement",
+        "label": "REQ-1 Keep each pantry private"
+      },
+      {
+        "id": "crit:REQ-1.1",
+        "type": "criterion",
+        "label": "REQ-1.1",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a request has no `x-api-key` header or an unknown key, THE SYSTEM SHALL respond 401 and change nothing."
+        }
+      },
+      {
+        "id": "test:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "type": "test",
+        "label": "REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "data": {
+          "file": "test/auth.test.ts",
+          "line": 7
+        }
+      },
+      {
+        "id": "result:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "type": "test",
+        "label": "REQ-1.1 only well-formed key:pantry pairs become keys",
+        "data": {
+          "file": "test/auth.test.ts",
+          "line": 15
+        }
+      },
+      {
+        "id": "result:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/app.ts:12-41",
+        "type": "code",
+        "label": "src/app.ts:12-41",
+        "data": {
+          "file": "src/app.ts",
+          "lines": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      },
+      {
+        "id": "code:src/auth.ts:5-19",
+        "type": "code",
+        "label": "src/auth.ts:5-19",
+        "data": {
+          "file": "src/auth.ts",
+          "lines": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      },
+      {
+        "id": "code:src/http.ts:24-27",
+        "type": "code",
+        "label": "src/http.ts:24-27",
+        "data": {
+          "file": "src/http.ts",
+          "lines": [
+            24,
+            25,
+            26,
+            27
+          ]
+        }
+      },
+      {
+        "id": "code:src/pantry.ts:21-38",
+        "type": "code",
+        "label": "src/pantry.ts:21-38",
+        "data": {
+          "file": "src/pantry.ts",
+          "lines": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            36,
+            37,
+            38
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-1.1:2",
+        "type": "evidence",
+        "label": "its tests caught 16 of the 66 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-1.2",
+        "type": "criterion",
+        "label": "REQ-1.2",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a request uses a valid key, THE SYSTEM SHALL only read and change the items of that key's pantry."
+        }
+      },
+      {
+        "id": "test:test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
+        "type": "test",
+        "label": "REQ-1.2 a valid key only sees and changes its own pantry",
+        "data": {
+          "file": "test/auth.test.ts",
+          "line": 20
+        }
+      },
+      {
+        "id": "result:test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/http.ts:13-27",
+        "type": "code",
+        "label": "src/http.ts:13-27",
+        "data": {
+          "file": "src/http.ts",
+          "lines": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-1.2:1",
+        "type": "evidence",
+        "label": "its tests caught 19 of the 71 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-1.3",
+        "type": "criterion",
+        "label": "REQ-1.3",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a request names an item id that belongs to another pantry, THE SYSTEM SHALL respond 404."
+        }
+      },
+      {
+        "id": "test:test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
+        "type": "test",
+        "label": "REQ-1.3 another pantry's item id answers 404",
+        "data": {
+          "file": "test/auth.test.ts",
+          "line": 30
+        }
+      },
+      {
+        "id": "result:test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/pantry.ts:21-50",
+        "type": "code",
+        "label": "src/pantry.ts:21-50",
+        "data": {
+          "file": "src/pantry.ts",
+          "lines": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            41,
+            42,
+            43,
+            44,
+            45,
+            47,
+            48,
+            49,
+            50
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-1.3:1",
+        "type": "evidence",
+        "label": "its tests caught 19 of the 95 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "req:REQ-2",
+        "type": "requirement",
+        "label": "REQ-2 Add and remove items"
+      },
+      {
+        "id": "crit:REQ-2.1",
+        "type": "criterion",
+        "label": "REQ-2.1",
+        "status": "verified",
+        "data": {
+          "text": "WHEN a valid item with a name, quantity and expiry date is posted, THE SYSTEM SHALL store it and respond 201 with the item and a new id."
+        }
+      },
+      {
+        "id": "test:test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
+        "type": "test",
+        "label": "REQ-2.1 a valid item is stored and answered with 201 and a new id",
+        "data": {
+          "file": "test/items.test.ts",
+          "line": 6
+        }
+      },
+      {
+        "id": "result:test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "code:src/pantry.ts:21-45",
+        "type": "code",
+        "label": "src/pantry.ts:21-45",
+        "data": {
+          "file": "src/pantry.ts",
+          "lines": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            41,
+            42,
+            43,
+            44,
+            45
+          ]
+        }
+      },
+      {
+        "id": "ev:REQ-2.1:1",
+        "type": "evidence",
+        "label": "its tests caught 19 of the 80 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "crit:REQ-2.2",
+        "type": "criterion",
+        "label": "REQ-2.2",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an item name is empty or longer than 60 characters after trimming, THE SYSTEM SHALL respond 400 with \"Name must be 1 to 60 characters\"."
+        }
+      },
+      {
+        "id": "crit:REQ-2.3",
+        "type": "criterion",
+        "label": "REQ-2.3",
+        "status": "untested",
+        "data": {
+          "text": "WHEN a quantity is not a whole number from 1 to 99, THE SYSTEM SHALL respond 400 with \"Quantity must be a whole number from 1 to 99\"."
+        }
+      },
+      {
+        "id": "crit:REQ-2.4",
+        "type": "criterion",
+        "label": "REQ-2.4",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an expiry date is not a real calendar date in YYYY-MM-DD form, THE SYSTEM SHALL respond 400 with \"Expiry date must be a real date (YYYY-MM-DD)\"."
+        }
+      },
+      {
+        "id": "crit:REQ-2.5",
+        "type": "criterion",
+        "label": "REQ-2.5",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an expiry date is more than 1095 days after today, THE SYSTEM SHALL respond 400 with \"Expiry date is too far ahead\"."
+        }
+      },
+      {
+        "id": "crit:REQ-2.6",
+        "type": "criterion",
+        "label": "REQ-2.6",
+        "status": "untested",
+        "data": {
+          "text": "WHEN a pantry already holds 200 items, THE SYSTEM SHALL refuse a new item with 409 and \"Pantry is full\"."
+        }
+      },
+      {
+        "id": "crit:REQ-2.7",
+        "type": "criterion",
+        "label": "REQ-2.7",
+        "status": "verified",
+        "data": {
+          "text": "WHEN an item is deleted, THE SYSTEM SHALL respond 204 and stop listing it."
+        }
+      },
+      {
+        "id": "test:test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
+        "type": "test",
+        "label": "REQ-2.7 a deleted item answers 204 and is no longer listed",
+        "data": {
+          "file": "test/items.test.ts",
+          "line": 17
+        }
+      },
+      {
+        "id": "result:test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "ev:REQ-2.7:1",
+        "type": "evidence",
+        "label": "its tests caught 33 of the 101 mutants they ran",
+        "data": {
+          "kind": "mutants-killed",
+          "severity": "info",
+          "deterministic": true
+        }
+      },
+      {
+        "id": "req:REQ-3",
+        "type": "requirement",
+        "label": "REQ-3 Warn before food expires"
+      },
+      {
+        "id": "crit:REQ-3.1",
+        "type": "criterion",
+        "label": "REQ-3.1",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an item's expiry date is before today, THE SYSTEM SHALL give it the status \"expired\"."
+        }
+      },
+      {
+        "id": "crit:REQ-3.2",
+        "type": "criterion",
+        "label": "REQ-3.2",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an item expires today or within the next 3 days, THE SYSTEM SHALL give it the status \"expiring\"."
+        }
+      },
+      {
+        "id": "crit:REQ-3.3",
+        "type": "criterion",
+        "label": "REQ-3.3",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an item expires more than 3 days after today, THE SYSTEM SHALL give it the status \"fresh\"."
+        }
+      },
+      {
+        "id": "crit:REQ-3.4",
+        "type": "criterion",
+        "label": "REQ-3.4",
+        "status": "untested",
+        "data": {
+          "text": "WHEN the expiring list is requested with `days` from 0 to 30, THE SYSTEM SHALL list the items that expire from today to that many days ahead, soonest first."
+        }
+      },
+      {
+        "id": "crit:REQ-3.5",
+        "type": "criterion",
+        "label": "REQ-3.5",
+        "status": "untested",
+        "data": {
+          "text": "WHEN the expiring list is requested with `days` outside 0 to 30 or not a whole number, THE SYSTEM SHALL respond 400."
+        }
+      },
+      {
+        "id": "req:REQ-4",
+        "type": "requirement",
+        "label": "REQ-4 Use up items"
+      },
+      {
+        "id": "crit:REQ-4.1",
+        "type": "criterion",
+        "label": "REQ-4.1",
+        "status": "untested",
+        "data": {
+          "text": "WHEN some of an item is used, THE SYSTEM SHALL lower its quantity by the amount used."
+        }
+      },
+      {
+        "id": "crit:REQ-4.2",
+        "type": "criterion",
+        "label": "REQ-4.2",
+        "status": "untested",
+        "data": {
+          "text": "WHEN the amount used equals the quantity left, THE SYSTEM SHALL remove the item."
+        }
+      },
+      {
+        "id": "crit:REQ-4.3",
+        "type": "criterion",
+        "label": "REQ-4.3",
+        "status": "untested",
+        "data": {
+          "text": "WHEN the amount used is more than the quantity left or less than 1, THE SYSTEM SHALL respond 400 and leave the quantity unchanged."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.1",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-1.1",
+        "to": "test:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "to": "result:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "type": "result"
+      },
+      {
+        "from": "crit:REQ-1.1",
+        "to": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "to": "result:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "type": "result"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "to": "code:src/app.ts:12-41",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "to": "code:src/app.ts:12-41",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "to": "code:src/auth.ts:5-19",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "to": "code:src/auth.ts:5-19",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "to": "code:src/http.ts:24-27",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "to": "code:src/http.ts:24-27",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "to": "code:src/pantry.ts:21-38",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "to": "code:src/pantry.ts:21-38",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-1.1",
+        "to": "ev:REQ-1.1:2",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.2",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-1.2",
+        "to": "test:test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
+        "to": "result:test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
+        "type": "result"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
+        "to": "code:src/app.ts:12-41",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
+        "to": "code:src/auth.ts:5-19",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
+        "to": "code:src/http.ts:13-27",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
+        "to": "code:src/pantry.ts:21-38",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-1.2",
+        "to": "ev:REQ-1.2:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.3",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-1.3",
+        "to": "test:test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
+        "to": "result:test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
+        "type": "result"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
+        "to": "code:src/app.ts:12-41",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
+        "to": "code:src/auth.ts:5-19",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
+        "to": "code:src/http.ts:13-27",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
+        "to": "code:src/pantry.ts:21-50",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-1.3",
+        "to": "ev:REQ-1.3:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.1",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-2.1",
+        "to": "test:test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
+        "to": "result:test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
+        "type": "result"
+      },
+      {
+        "from": "test:test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
+        "to": "code:src/app.ts:12-41",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
+        "to": "code:src/auth.ts:5-19",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
+        "to": "code:src/http.ts:13-27",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
+        "to": "code:src/pantry.ts:21-45",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-2.1",
+        "to": "ev:REQ-2.1:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.2",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.3",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.4",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.5",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.6",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.7",
+        "type": "has"
+      },
+      {
+        "from": "crit:REQ-2.7",
+        "to": "test:test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
+        "to": "result:test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
+        "type": "result"
+      },
+      {
+        "from": "test:test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
+        "to": "code:src/app.ts:12-41",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
+        "to": "code:src/auth.ts:5-19",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
+        "to": "code:src/http.ts:13-27",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
+        "to": "code:src/pantry.ts:21-50",
+        "type": "runs"
+      },
+      {
+        "from": "crit:REQ-2.7",
+        "to": "ev:REQ-2.7:1",
+        "type": "evidence"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.1",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.2",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.3",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.4",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.5",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-4",
+        "to": "crit:REQ-4.1",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-4",
+        "to": "crit:REQ-4.2",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-4",
+        "to": "crit:REQ-4.3",
+        "type": "has"
+      }
+    ]
+  },
+  "suggestions": [
+    {
+      "test": "unknown routes and methods answer 404 \"Not found\"",
+      "testFile": "test/health.test.ts",
+      "criterion": "REQ-2.7",
+      "overlap": 0.43,
+      "sharedLines": 5,
+      "basis": "coverage"
+    },
+    {
+      "test": "unknown routes and methods answer 404 \"Not found\"",
+      "testFile": "test/health.test.ts",
+      "criterion": "REQ-2.1",
+      "overlap": 0.29,
+      "sharedLines": 3,
+      "basis": "coverage"
+    },
+    {
+      "test": "a body that is not JSON answers 400, and a crash answers 500",
+      "testFile": "test/health.test.ts",
+      "criterion": "REQ-1.2",
+      "overlap": 0.32,
+      "sharedLines": 3,
+      "basis": "coverage"
+    },
+    {
+      "test": "a body that is not JSON answers 400, and a crash answers 500",
+      "testFile": "test/health.test.ts",
+      "criterion": "REQ-2.1",
+      "overlap": 0.31,
+      "sharedLines": 3,
+      "basis": "coverage"
+    }
+  ],
+  "unlinkedTests": 3,
+  "warnings": [],
+  "durationMs": 75
+}

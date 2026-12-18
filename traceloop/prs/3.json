@@ -1,13 +1,13 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-18T12:55:19.544Z",
+  "generatedAt": "2026-12-18T12:57:09.384Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/ShelfLife",
-    "sha": "28b69f87e6730640bbb877157914f2698d2a1e7f",
+    "sha": "bfbf01ceaa4716878b4564927ff2936e5405ffd3",
     "ref": "refs/pull/3/merge",
     "branch": "claude/project-thread-xvdxti",
     "pr": 3,
@@ -16,10 +16,10 @@
   },
   "summary": {
     "total": 18,
-    "kept": 0,
+    "kept": 5,
     "byStatus": {
-      "verified": 0,
-      "weak": 5,
+      "verified": 5,
+      "weak": 0,
       "failing": 0,
       "untested": 13,
       "reverify": 0
@@ -27,34 +27,8 @@
     "touched": 5
   },
   "gate": {
-    "passed": false,
-    "blocking": [
-      {
-        "id": "REQ-1.1",
-        "status": "weak",
-        "reason": "Weak, and this repo blocks on deterministic Weak"
-      },
-      {
-        "id": "REQ-1.2",
-        "status": "weak",
-        "reason": "Weak, and this repo blocks on deterministic Weak"
-      },
-      {
-        "id": "REQ-1.3",
-        "status": "weak",
-        "reason": "Weak, and this repo blocks on deterministic Weak"
-      },
-      {
-        "id": "REQ-2.1",
-        "status": "weak",
-        "reason": "Weak, and this repo blocks on deterministic Weak"
-      },
-      {
-        "id": "REQ-2.7",
-        "status": "weak",
-        "reason": "Weak, and this repo blocks on deterministic Weak"
-      }
-    ],
+    "passed": true,
+    "blocking": [],
     "notBlocking": [
       {
         "id": "REQ-2.2",
@@ -113,11 +87,11 @@
   },
   "mutation": {
     "available": true,
-    "mutants": 124,
-    "killed": 96,
-    "survived": 22,
-    "noCoverage": 6,
-    "score": 77.4
+    "mutants": 111,
+    "killed": 109,
+    "survived": 1,
+    "noCoverage": 1,
+    "score": 98.2
   },
   "ai": {
     "enabled": false,
@@ -203,9 +177,9 @@
           "value": "401"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "code behind it changed and 2 of 56 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -214,13 +188,26 @@
           "outcome": "passed",
           "assertions": 4,
           "file": "test/auth.test.ts",
-          "startLine": 6,
-          "endLine": 12,
+          "startLine": 7,
+          "endLine": 13,
           "assertionLines": [
-            8,
             9,
             10,
-            11
+            11,
+            12
+          ]
+        },
+        {
+          "key": "test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+          "name": "REQ-1.1 only well-formed key:pantry pairs become keys",
+          "outcome": "passed",
+          "assertions": 2,
+          "file": "test/auth.test.ts",
+          "startLine": 15,
+          "endLine": 18,
+          "assertionLines": [
+            16,
+            17
           ]
         }
       ],
@@ -282,13 +269,10 @@
         {
           "file": "src/http.ts",
           "lines": [
+            24,
             25,
             26,
-            27,
-            28,
-            29,
-            30,
-            31
+            27
           ]
         },
         {
@@ -314,29 +298,29 @@
           "severity": "info",
           "deterministic": true,
           "message": "\"REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing\" passed with 4 real assertions",
-          "at": "test/auth.test.ts:6"
+          "at": "test/auth.test.ts:7"
+        },
+        {
+          "kind": "test-passed",
+          "severity": "info",
+          "deterministic": true,
+          "message": "\"REQ-1.1 only well-formed key:pantry pairs become keys\" passed with 2 real assertions",
+          "at": "test/auth.test.ts:15"
         },
         {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 8 of the 71 mutants they ran"
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23",
-          "message": "code behind it changed and 2 of 56 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 16 of the 66 mutants they ran"
         }
       ],
       "touched": true,
       "touchReasons": [
         "test \"REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing\" changed",
+        "test \"REQ-1.1 only well-formed key:pantry pairs become keys\" changed",
         "code it runs changed (src/app.ts)"
       ],
-      "blocking": true,
-      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+      "blocking": false
     },
     {
       "id": "REQ-1.2",
@@ -357,11 +341,9 @@
           "value": "only"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/app.ts:23 survived: path === '/items' → true",
-        "mutant at src/http.ts:17 survived: text.trim() === '' → false",
-        "code behind it changed and 2 of 61 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -370,11 +352,11 @@
           "outcome": "passed",
           "assertions": 2,
           "file": "test/auth.test.ts",
-          "startLine": 14,
-          "endLine": 22,
+          "startLine": 20,
+          "endLine": 28,
           "assertionLines": [
-            19,
-            21
+            25,
+            27
           ]
         }
       ],
@@ -446,14 +428,10 @@
             20,
             21,
             22,
-            23,
+            24,
             25,
             26,
-            27,
-            28,
-            29,
-            30,
-            31
+            27
           ]
         },
         {
@@ -484,40 +462,13 @@
           "severity": "info",
           "deterministic": true,
           "message": "\"REQ-1.2 a valid key only sees and changes its own pantry\" passed with 2 real assertions",
-          "at": "test/auth.test.ts:14"
+          "at": "test/auth.test.ts:20"
         },
         {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 16 of the 82 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23",
-          "message": "mutant at src/app.ts:23 survived: path === '/items' → true",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/http.ts:17",
-          "message": "mutant at src/http.ts:17 survived: text.trim() === '' → false",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23",
-          "message": "code behind it changed and 2 of 61 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 19 of the 71 mutants they ran"
         }
       ],
       "touched": true,
@@ -525,8 +476,7 @@
         "test \"REQ-1.2 a valid key only sees and changes its own pantry\" changed",
         "code it runs changed (src/app.ts)"
       ],
-      "blocking": true,
-      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+      "blocking": false
     },
     {
       "id": "REQ-1.3",
@@ -547,11 +497,9 @@
           "value": "404"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/app.ts:23 survived: path === '/items' → true",
-        "mutant at src/app.ts:29 survived: /^\\/items\\/([^/]+)$/ → /\\/items\\/([^/]+)$/",
-        "code behind it changed and 4 of 81 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -560,12 +508,12 @@
           "outcome": "passed",
           "assertions": 3,
           "file": "test/auth.test.ts",
-          "startLine": 24,
-          "endLine": 31,
+          "startLine": 30,
+          "endLine": 37,
           "assertionLines": [
-            28,
-            29,
-            30
+            34,
+            35,
+            36
           ]
         }
       ],
@@ -637,14 +585,10 @@
             20,
             21,
             22,
-            23,
+            24,
             25,
             26,
-            27,
-            28,
-            29,
-            30,
-            31
+            27
           ]
         },
         {
@@ -681,40 +625,13 @@
           "severity": "info",
           "deterministic": true,
           "message": "\"REQ-1.3 another pantry's item id answers 404\" passed with 3 real assertions",
-          "at": "test/auth.test.ts:24"
+          "at": "test/auth.test.ts:30"
         },
         {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 17 of the 106 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23",
-          "message": "mutant at src/app.ts:23 survived: path === '/items' → true",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:29",
-          "message": "mutant at src/app.ts:29 survived: /^\\/items\\/([^/]+)$/ → /\\/items\\/([^/]+)$/",
-          "data": {
-            "mutator": "Regex"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23",
-          "message": "code behind it changed and 4 of 81 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 19 of the 95 mutants they ran"
         }
       ],
       "touched": true,
@@ -722,8 +639,7 @@
         "test \"REQ-1.3 another pantry's item id answers 404\" changed",
         "code it runs changed (src/app.ts)"
       ],
-      "blocking": true,
-      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+      "blocking": false
     },
     {
       "id": "REQ-2.1",
@@ -744,27 +660,25 @@
           "value": "201"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/app.ts:23 survived: path === '/items' → true",
-        "mutant at src/app.ts:29 survived: /^\\/items\\/([^/]+)$/ → /\\/items\\/([^/]+)$/",
-        "mutant at src/http.ts:17 survived: text.trim() === '' → false",
-        "code behind it changed and 4 of 70 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
           "key": "test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
           "name": "REQ-2.1 a valid item is stored and answered with 201 and a new id",
           "outcome": "passed",
-          "assertions": 4,
+          "assertions": 5,
           "file": "test/items.test.ts",
           "startLine": 6,
-          "endLine": 14,
+          "endLine": 15,
           "assertionLines": [
             9,
             10,
             12,
-            13
+            13,
+            14
           ]
         }
       ],
@@ -836,14 +750,10 @@
             20,
             21,
             22,
-            23,
+            24,
             25,
             26,
-            27,
-            28,
-            29,
-            30,
-            31
+            27
           ]
         },
         {
@@ -875,51 +785,14 @@
           "kind": "test-passed",
           "severity": "info",
           "deterministic": true,
-          "message": "\"REQ-2.1 a valid item is stored and answered with 201 and a new id\" passed with 4 real assertions",
+          "message": "\"REQ-2.1 a valid item is stored and answered with 201 and a new id\" passed with 5 real assertions",
           "at": "test/items.test.ts:6"
         },
         {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 16 of the 91 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23",
-          "message": "mutant at src/app.ts:23 survived: path === '/items' → true",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:29",
-          "message": "mutant at src/app.ts:29 survived: /^\\/items\\/([^/]+)$/ → /\\/items\\/([^/]+)$/",
-          "data": {
-            "mutator": "Regex"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/http.ts:17",
-          "message": "mutant at src/http.ts:17 survived: text.trim() === '' → false",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23",
-          "message": "code behind it changed and 4 of 70 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 19 of the 80 mutants they ran"
         }
       ],
       "touched": true,
@@ -927,8 +800,7 @@
         "test \"REQ-2.1 a valid item is stored and answered with 201 and a new id\" changed",
         "code it runs changed (src/app.ts)"
       ],
-      "blocking": true,
-      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+      "blocking": false
     },
     {
       "id": "REQ-2.2",
@@ -1175,26 +1047,24 @@
           "value": "204"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "mutant at src/app.ts:23 survived: path === '/items' → true",
-        "mutant at src/app.ts:29 survived: /^\\/items\\/([^/]+)$/ → /\\/items\\/([^/]+)$/",
-        "mutant at src/app.ts:31 survived: req.method === 'DELETE' → true",
-        "code behind it changed and 7 of 87 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
           "key": "test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
           "name": "REQ-2.7 a deleted item answers 204 and is no longer listed",
           "outcome": "passed",
-          "assertions": 3,
+          "assertions": 4,
           "file": "test/items.test.ts",
-          "startLine": 16,
-          "endLine": 23,
+          "startLine": 17,
+          "endLine": 25,
           "assertionLines": [
-            20,
             21,
-            22
+            22,
+            23,
+            24
           ]
         }
       ],
@@ -1266,14 +1136,10 @@
             20,
             21,
             22,
-            23,
+            24,
             25,
             26,
-            27,
-            28,
-            29,
-            30,
-            31
+            27
           ]
         },
         {
@@ -1312,51 +1178,14 @@
           "kind": "test-passed",
           "severity": "info",
           "deterministic": true,
-          "message": "\"REQ-2.7 a deleted item answers 204 and is no longer listed\" passed with 3 real assertions",
-          "at": "test/items.test.ts:16"
+          "message": "\"REQ-2.7 a deleted item answers 204 and is no longer listed\" passed with 4 real assertions",
+          "at": "test/items.test.ts:17"
         },
         {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 25 of the 114 mutants they ran"
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23",
-          "message": "mutant at src/app.ts:23 survived: path === '/items' → true",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:29",
-          "message": "mutant at src/app.ts:29 survived: /^\\/items\\/([^/]+)$/ → /\\/items\\/([^/]+)$/",
-          "data": {
-            "mutator": "Regex"
-          }
-        },
-        {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:31",
-          "message": "mutant at src/app.ts:31 survived: req.method === 'DELETE' → true",
-          "data": {
-            "mutator": "ConditionalExpression"
-          }
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23",
-          "message": "code behind it changed and 7 of 87 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 33 of the 101 mutants they ran"
         }
       ],
       "touched": true,
@@ -1364,8 +1193,7 @@
         "test \"REQ-2.7 a deleted item answers 204 and is no longer listed\" changed",
         "code it runs changed (src/app.ts)"
       ],
-      "blocking": true,
-      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+      "blocking": false
     },
     {
       "id": "REQ-3.1",
@@ -1679,7 +1507,7 @@
         "id": "crit:REQ-1.1",
         "type": "criterion",
         "label": "REQ-1.1",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN a request has no `x-api-key` header or an unknown key, THE SYSTEM SHALL respond 401 and change nothing."
         }
@@ -1690,11 +1518,28 @@
         "label": "REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
         "data": {
           "file": "test/auth.test.ts",
-          "line": 6
+          "line": 7
         }
       },
       {
         "id": "result:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "type": "result",
+        "label": "passed",
+        "data": {
+          "outcome": "passed"
+        }
+      },
+      {
+        "id": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "type": "test",
+        "label": "REQ-1.1 only well-formed key:pantry pairs become keys",
+        "data": {
+          "file": "test/auth.test.ts",
+          "line": 15
+        }
+      },
+      {
+        "id": "result:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
         "type": "result",
         "label": "passed",
         "data": {
@@ -1766,19 +1611,16 @@
         }
       },
       {
-        "id": "code:src/http.ts:25-31",
+        "id": "code:src/http.ts:24-27",
         "type": "code",
-        "label": "src/http.ts:25-31",
+        "label": "src/http.ts:24-27",
         "data": {
           "file": "src/http.ts",
           "lines": [
+            24,
             25,
             26,
-            27,
-            28,
-            29,
-            30,
-            31
+            27
           ]
         }
       },
@@ -1804,9 +1646,9 @@
         }
       },
       {
-        "id": "ev:REQ-1.1:1",
+        "id": "ev:REQ-1.1:2",
         "type": "evidence",
-        "label": "its tests caught 8 of the 71 mutants they ran",
+        "label": "its tests caught 16 of the 66 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -1814,21 +1656,10 @@
         }
       },
       {
-        "id": "ev:REQ-1.1:2",
-        "type": "evidence",
-        "label": "code behind it changed and 2 of 56 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23"
-        }
-      },
-      {
         "id": "crit:REQ-1.2",
         "type": "criterion",
         "label": "REQ-1.2",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN a request uses a valid key, THE SYSTEM SHALL only read and change the items of that key's pantry."
         }
@@ -1839,7 +1670,7 @@
         "label": "REQ-1.2 a valid key only sees and changes its own pantry",
         "data": {
           "file": "test/auth.test.ts",
-          "line": 14
+          "line": 20
         }
       },
       {
@@ -1851,9 +1682,9 @@
         }
       },
       {
-        "id": "code:src/http.ts:13-31",
+        "id": "code:src/http.ts:13-27",
         "type": "code",
-        "label": "src/http.ts:13-31",
+        "label": "src/http.ts:13-27",
         "data": {
           "file": "src/http.ts",
           "lines": [
@@ -1867,21 +1698,17 @@
             20,
             21,
             22,
-            23,
+            24,
             25,
             26,
-            27,
-            28,
-            29,
-            30,
-            31
+            27
           ]
         }
       },
       {
         "id": "ev:REQ-1.2:1",
         "type": "evidence",
-        "label": "its tests caught 16 of the 82 mutants they ran",
+        "label": "its tests caught 19 of the 71 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -1889,43 +1716,10 @@
         }
       },
       {
-        "id": "ev:REQ-1.2:2",
-        "type": "evidence",
-        "label": "mutant at src/app.ts:23 survived: path === '/items' → true",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23"
-        }
-      },
-      {
-        "id": "ev:REQ-1.2:3",
-        "type": "evidence",
-        "label": "mutant at src/http.ts:17 survived: text.trim() === '' → false",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/http.ts:17"
-        }
-      },
-      {
-        "id": "ev:REQ-1.2:4",
-        "type": "evidence",
-        "label": "code behind it changed and 2 of 61 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23"
-        }
-      },
-      {
         "id": "crit:REQ-1.3",
         "type": "criterion",
         "label": "REQ-1.3",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN a request names an item id that belongs to another pantry, THE SYSTEM SHALL respond 404."
         }
@@ -1936,7 +1730,7 @@
         "label": "REQ-1.3 another pantry's item id answers 404",
         "data": {
           "file": "test/auth.test.ts",
-          "line": 24
+          "line": 30
         }
       },
       {
@@ -1982,44 +1776,11 @@
       {
         "id": "ev:REQ-1.3:1",
         "type": "evidence",
-        "label": "its tests caught 17 of the 106 mutants they ran",
+        "label": "its tests caught 19 of the 95 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-1.3:2",
-        "type": "evidence",
-        "label": "mutant at src/app.ts:23 survived: path === '/items' → true",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23"
-        }
-      },
-      {
-        "id": "ev:REQ-1.3:3",
-        "type": "evidence",
-        "label": "mutant at src/app.ts:29 survived: /^\\/items\\/([^/]+)$/ → /\\/items\\/([^/]+)$/",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:29"
-        }
-      },
-      {
-        "id": "ev:REQ-1.3:4",
-        "type": "evidence",
-        "label": "code behind it changed and 4 of 81 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23"
         }
       },
       {
@@ -2031,7 +1792,7 @@
         "id": "crit:REQ-2.1",
         "type": "criterion",
         "label": "REQ-2.1",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN a valid item with a name, quantity and expiry date is posted, THE SYSTEM SHALL store it and respond 201 with the item and a new id."
         }
@@ -2084,55 +1845,11 @@
       {
         "id": "ev:REQ-2.1:1",
         "type": "evidence",
-        "label": "its tests caught 16 of the 91 mutants they ran",
+        "label": "its tests caught 19 of the 80 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-2.1:2",
-        "type": "evidence",
-        "label": "mutant at src/app.ts:23 survived: path === '/items' → true",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23"
-        }
-      },
-      {
-        "id": "ev:REQ-2.1:3",
-        "type": "evidence",
-        "label": "mutant at src/app.ts:29 survived: /^\\/items\\/([^/]+)$/ → /\\/items\\/([^/]+)$/",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:29"
-        }
-      },
-      {
-        "id": "ev:REQ-2.1:4",
-        "type": "evidence",
-        "label": "mutant at src/http.ts:17 survived: text.trim() === '' → false",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/http.ts:17"
-        }
-      },
-      {
-        "id": "ev:REQ-2.1:5",
-        "type": "evidence",
-        "label": "code behind it changed and 4 of 70 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23"
         }
       },
       {
@@ -2184,7 +1901,7 @@
         "id": "crit:REQ-2.7",
         "type": "criterion",
         "label": "REQ-2.7",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN an item is deleted, THE SYSTEM SHALL respond 204 and stop listing it."
         }
@@ -2195,7 +1912,7 @@
         "label": "REQ-2.7 a deleted item answers 204 and is no longer listed",
         "data": {
           "file": "test/items.test.ts",
-          "line": 16
+          "line": 17
         }
       },
       {
@@ -2209,55 +1926,11 @@
       {
         "id": "ev:REQ-2.7:1",
         "type": "evidence",
-        "label": "its tests caught 25 of the 114 mutants they ran",
+        "label": "its tests caught 33 of the 101 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-2.7:2",
-        "type": "evidence",
-        "label": "mutant at src/app.ts:23 survived: path === '/items' → true",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23"
-        }
-      },
-      {
-        "id": "ev:REQ-2.7:3",
-        "type": "evidence",
-        "label": "mutant at src/app.ts:29 survived: /^\\/items\\/([^/]+)$/ → /\\/items\\/([^/]+)$/",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:29"
-        }
-      },
-      {
-        "id": "ev:REQ-2.7:4",
-        "type": "evidence",
-        "label": "mutant at src/app.ts:31 survived: req.method === 'DELETE' → true",
-        "data": {
-          "kind": "mutant-survived",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:31"
-        }
-      },
-      {
-        "id": "ev:REQ-2.7:5",
-        "type": "evidence",
-        "label": "code behind it changed and 7 of 87 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/app.ts:23"
         }
       },
       {
@@ -2360,7 +2033,22 @@
         "type": "result"
       },
       {
+        "from": "crit:REQ-1.1",
+        "to": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "type": "proved-by"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "to": "result:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "type": "result"
+      },
+      {
         "from": "test:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
+        "to": "code:src/app.ts:12-41",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
         "to": "code:src/app.ts:12-41",
         "type": "runs"
       },
@@ -2370,8 +2058,18 @@
         "type": "runs"
       },
       {
+        "from": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "to": "code:src/auth.ts:5-19",
+        "type": "runs"
+      },
+      {
         "from": "test:test/auth.test.ts::REQ-1.1 a request with no key or an unknown key gets 401 and changes nothing",
-        "to": "code:src/http.ts:25-31",
+        "to": "code:src/http.ts:24-27",
+        "type": "runs"
+      },
+      {
+        "from": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "to": "code:src/http.ts:24-27",
         "type": "runs"
       },
       {
@@ -2380,9 +2078,9 @@
         "type": "runs"
       },
       {
-        "from": "crit:REQ-1.1",
-        "to": "ev:REQ-1.1:1",
-        "type": "evidence"
+        "from": "test:test/auth.test.ts::REQ-1.1 only well-formed key:pantry pairs become keys",
+        "to": "code:src/pantry.ts:21-38",
+        "type": "runs"
       },
       {
         "from": "crit:REQ-1.1",
@@ -2416,7 +2114,7 @@
       },
       {
         "from": "test:test/auth.test.ts::REQ-1.2 a valid key only sees and changes its own pantry",
-        "to": "code:src/http.ts:13-31",
+        "to": "code:src/http.ts:13-27",
         "type": "runs"
       },
       {
@@ -2427,21 +2125,6 @@
       {
         "from": "crit:REQ-1.2",
         "to": "ev:REQ-1.2:1",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-1.2",
-        "to": "ev:REQ-1.2:2",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-1.2",
-        "to": "ev:REQ-1.2:3",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-1.2",
-        "to": "ev:REQ-1.2:4",
         "type": "evidence"
       },
       {
@@ -2471,7 +2154,7 @@
       },
       {
         "from": "test:test/auth.test.ts::REQ-1.3 another pantry's item id answers 404",
-        "to": "code:src/http.ts:13-31",
+        "to": "code:src/http.ts:13-27",
         "type": "runs"
       },
       {
@@ -2482,21 +2165,6 @@
       {
         "from": "crit:REQ-1.3",
         "to": "ev:REQ-1.3:1",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-1.3",
-        "to": "ev:REQ-1.3:2",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-1.3",
-        "to": "ev:REQ-1.3:3",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-1.3",
-        "to": "ev:REQ-1.3:4",
         "type": "evidence"
       },
       {
@@ -2526,7 +2194,7 @@
       },
       {
         "from": "test:test/items.test.ts::REQ-2.1 a valid item is stored and answered with 201 and a new id",
-        "to": "code:src/http.ts:13-31",
+        "to": "code:src/http.ts:13-27",
         "type": "runs"
       },
       {
@@ -2537,26 +2205,6 @@
       {
         "from": "crit:REQ-2.1",
         "to": "ev:REQ-2.1:1",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.1",
-        "to": "ev:REQ-2.1:2",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.1",
-        "to": "ev:REQ-2.1:3",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.1",
-        "to": "ev:REQ-2.1:4",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.1",
-        "to": "ev:REQ-2.1:5",
         "type": "evidence"
       },
       {
@@ -2611,7 +2259,7 @@
       },
       {
         "from": "test:test/items.test.ts::REQ-2.7 a deleted item answers 204 and is no longer listed",
-        "to": "code:src/http.ts:13-31",
+        "to": "code:src/http.ts:13-27",
         "type": "runs"
       },
       {
@@ -2622,26 +2270,6 @@
       {
         "from": "crit:REQ-2.7",
         "to": "ev:REQ-2.7:1",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.7",
-        "to": "ev:REQ-2.7:2",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.7",
-        "to": "ev:REQ-2.7:3",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.7",
-        "to": "ev:REQ-2.7:4",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-2.7",
-        "to": "ev:REQ-2.7:5",
         "type": "evidence"
       },
       {
@@ -2686,8 +2314,41 @@
       }
     ]
   },
-  "suggestions": [],
-  "unlinkedTests": 1,
+  "suggestions": [
+    {
+      "test": "unknown routes and methods answer 404 \"Not found\"",
+      "testFile": "test/health.test.ts",
+      "criterion": "REQ-2.7",
+      "overlap": 0.43,
+      "sharedLines": 5,
+      "basis": "coverage"
+    },
+    {
+      "test": "unknown routes and methods answer 404 \"Not found\"",
+      "testFile": "test/health.test.ts",
+      "criterion": "REQ-2.1",
+      "overlap": 0.29,
+      "sharedLines": 3,
+      "basis": "coverage"
+    },
+    {
+      "test": "a body that is not JSON answers 400, and a crash answers 500",
+      "testFile": "test/health.test.ts",
+      "criterion": "REQ-1.2",
+      "overlap": 0.32,
+      "sharedLines": 3,
+      "basis": "coverage"
+    },
+    {
+      "test": "a body that is not JSON answers 400, and a crash answers 500",
+      "testFile": "test/health.test.ts",
+      "criterion": "REQ-2.1",
+      "overlap": 0.31,
+      "sharedLines": 3,
+      "basis": "coverage"
+    }
+  ],
+  "unlinkedTests": 3,
   "warnings": [],
-  "durationMs": 74
+  "durationMs": 75
 }
