@@ -1,0 +1,1142 @@
+{
+  "schema": "traceloop/report@1",
+  "generatedAt": "2026-12-18T12:52:50.868Z",
+  "tool": {
+    "name": "traceloop",
+    "version": "0.1.0"
+  },
+  "run": {
+    "repo": "SujitSaiY2007/ShelfLife",
+    "sha": "eb9ae73da78ba55230bd572ebc5e113572873f20",
+    "ref": "refs/pull/2/merge",
+    "branch": "claude/project-thread-xvdxti",
+    "pr": 2,
+    "event": "pull_request",
+    "baseSha": "96347a451740410efc304cf8b70bf79dc3bcf6f2"
+  },
+  "summary": {
+    "total": 18,
+    "kept": 0,
+    "byStatus": {
+      "verified": 0,
+      "weak": 0,
+      "failing": 0,
+      "untested": 18,
+      "reverify": 0
+    },
+    "touched": 0
+  },
+  "gate": {
+    "passed": true,
+    "blocking": [],
+    "notBlocking": [
+      {
+        "id": "REQ-1.1",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-1.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-1.3",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.1",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.3",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.4",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.5",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.6",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-2.7",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.1",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.3",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.4",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-3.5",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.1",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.2",
+        "status": "untested"
+      },
+      {
+        "id": "REQ-4.3",
+        "status": "untested"
+      }
+    ],
+    "blockOnWeak": true
+  },
+  "mutation": {
+    "available": true,
+    "mutants": 46,
+    "killed": 20,
+    "survived": 9,
+    "noCoverage": 17,
+    "score": 43.5
+  },
+  "ai": {
+    "enabled": false,
+    "reason": "no API key, so the AI explainer was skipped",
+    "answers": 0,
+    "fromCache": 0,
+    "citations": 0,
+    "citationsOk": 0
+  },
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "title": "Keep each pantry private",
+      "why": "a household's pantry is its own. Nobody should read or change another household's items.",
+      "criteria": [
+        "REQ-1.1",
+        "REQ-1.2",
+        "REQ-1.3"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "title": "Add and remove items",
+      "why": "the pantry list must stay clean, so bad input is refused with a clear reason.",
+      "criteria": [
+        "REQ-2.1",
+        "REQ-2.2",
+        "REQ-2.3",
+        "REQ-2.4",
+        "REQ-2.5",
+        "REQ-2.6",
+        "REQ-2.7"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "title": "Warn before food expires",
+      "why": "the point of ShelfLife is to use food before it goes off.",
+      "criteria": [
+        "REQ-3.1",
+        "REQ-3.2",
+        "REQ-3.3",
+        "REQ-3.4",
+        "REQ-3.5"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "title": "Use up items",
+      "why": "the pantry should match what is really on the shelf.",
+      "criteria": [
+        "REQ-4.1",
+        "REQ-4.2",
+        "REQ-4.3"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "REQ-1.1",
+      "requirementId": "REQ-1",
+      "text": "WHEN a request has no `x-api-key` header or an unknown key, THE SYSTEM SHALL respond 401 and change nothing.",
+      "line": 20,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "x-api-key"
+        },
+        {
+          "kind": "negation",
+          "value": "no"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "401"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-1.2",
+      "requirementId": "REQ-1",
+      "text": "WHEN a request uses a valid key, THE SYSTEM SHALL only read and change the items of that key's pantry.",
+      "line": 21,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "condition",
+          "value": "only"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-1.3",
+      "requirementId": "REQ-1",
+      "text": "WHEN a request names an item id that belongs to another pantry, THE SYSTEM SHALL respond 404.",
+      "line": 22,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "404"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.1",
+      "requirementId": "REQ-2",
+      "text": "WHEN a valid item with a name, quantity and expiry date is posted, THE SYSTEM SHALL store it and respond 201 with the item and a new id.",
+      "line": 27,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "201"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.2",
+      "requirementId": "REQ-2",
+      "text": "WHEN an item name is empty or longer than 60 characters after trimming, THE SYSTEM SHALL respond 400 with \"Name must be 1 to 60 characters\".",
+      "line": 28,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Name must be 1 to 60 characters"
+        },
+        {
+          "kind": "comparator",
+          "value": "longer than"
+        },
+        {
+          "kind": "comparator",
+          "value": "after"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "60"
+        },
+        {
+          "kind": "unit",
+          "value": "character"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.3",
+      "requirementId": "REQ-2",
+      "text": "WHEN a quantity is not a whole number from 1 to 99, THE SYSTEM SHALL respond 400 with \"Quantity must be a whole number from 1 to 99\".",
+      "line": 29,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Quantity must be a whole number from 1 to 99"
+        },
+        {
+          "kind": "negation",
+          "value": "not"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "1"
+        },
+        {
+          "kind": "number",
+          "value": "99"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.4",
+      "requirementId": "REQ-2",
+      "text": "WHEN an expiry date is not a real calendar date in YYYY-MM-DD form, THE SYSTEM SHALL respond 400 with \"Expiry date must be a real date (YYYY-MM-DD)\".",
+      "line": 30,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Expiry date must be a real date (YYYY-MM-DD)"
+        },
+        {
+          "kind": "negation",
+          "value": "not"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.5",
+      "requirementId": "REQ-2",
+      "text": "WHEN an expiry date is more than 1095 days after today, THE SYSTEM SHALL respond 400 with \"Expiry date is too far ahead\".",
+      "line": 31,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Expiry date is too far ahead"
+        },
+        {
+          "kind": "comparator",
+          "value": "more than"
+        },
+        {
+          "kind": "comparator",
+          "value": "after"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "1095"
+        },
+        {
+          "kind": "unit",
+          "value": "day"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.6",
+      "requirementId": "REQ-2",
+      "text": "WHEN a pantry already holds 200 items, THE SYSTEM SHALL refuse a new item with 409 and \"Pantry is full\".",
+      "line": 32,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "Pantry is full"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "200"
+        },
+        {
+          "kind": "unit",
+          "value": "item"
+        },
+        {
+          "kind": "number",
+          "value": "409"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-2.7",
+      "requirementId": "REQ-2",
+      "text": "WHEN an item is deleted, THE SYSTEM SHALL respond 204 and stop listing it.",
+      "line": 33,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "204"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.1",
+      "requirementId": "REQ-3",
+      "text": "WHEN an item's expiry date is before today, THE SYSTEM SHALL give it the status \"expired\".",
+      "line": 38,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "expired"
+        },
+        {
+          "kind": "comparator",
+          "value": "before"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.2",
+      "requirementId": "REQ-3",
+      "text": "WHEN an item expires today or within the next 3 days, THE SYSTEM SHALL give it the status \"expiring\".",
+      "line": 39,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "expiring"
+        },
+        {
+          "kind": "comparator",
+          "value": "within"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "3"
+        },
+        {
+          "kind": "unit",
+          "value": "day"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.3",
+      "requirementId": "REQ-3",
+      "text": "WHEN an item expires more than 3 days after today, THE SYSTEM SHALL give it the status \"fresh\".",
+      "line": 40,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "fresh"
+        },
+        {
+          "kind": "comparator",
+          "value": "more than"
+        },
+        {
+          "kind": "comparator",
+          "value": "after"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "3"
+        },
+        {
+          "kind": "unit",
+          "value": "day"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.4",
+      "requirementId": "REQ-3",
+      "text": "WHEN the expiring list is requested with `days` from 0 to 30, THE SYSTEM SHALL list the items that expire from today to that many days ahead, soonest first.",
+      "line": 41,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "days"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "0"
+        },
+        {
+          "kind": "number",
+          "value": "30"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-3.5",
+      "requirementId": "REQ-3",
+      "text": "WHEN the expiring list is requested with `days` outside 0 to 30 or not a whole number, THE SYSTEM SHALL respond 400.",
+      "line": 42,
+      "meaning": [
+        {
+          "kind": "quoted",
+          "value": "days"
+        },
+        {
+          "kind": "negation",
+          "value": "not"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "0"
+        },
+        {
+          "kind": "number",
+          "value": "30"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.1",
+      "requirementId": "REQ-4",
+      "text": "WHEN some of an item is used, THE SYSTEM SHALL lower its quantity by the amount used.",
+      "line": 47,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.2",
+      "requirementId": "REQ-4",
+      "text": "WHEN the amount used equals the quantity left, THE SYSTEM SHALL remove the item.",
+      "line": 48,
+      "meaning": [
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    },
+    {
+      "id": "REQ-4.3",
+      "requirementId": "REQ-4",
+      "text": "WHEN the amount used is more than the quantity left or less than 1, THE SYSTEM SHALL respond 400 and leave the quantity unchanged.",
+      "line": 49,
+      "meaning": [
+        {
+          "kind": "comparator",
+          "value": "more than"
+        },
+        {
+          "kind": "comparator",
+          "value": "or less"
+        },
+        {
+          "kind": "modal",
+          "value": "shall"
+        },
+        {
+          "kind": "condition",
+          "value": "when"
+        },
+        {
+          "kind": "number",
+          "value": "1"
+        },
+        {
+          "kind": "number",
+          "value": "400"
+        }
+      ],
+      "status": "untested",
+      "reasons": [
+        "no test names this criterion"
+      ],
+      "tests": [],
+      "code": [],
+      "evidence": [],
+      "touched": false,
+      "touchReasons": [],
+      "blocking": false
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "req:REQ-1",
+        "type": "requirement",
+        "label": "REQ-1 Keep each pantry private"
+      },
+      {
+        "id": "crit:REQ-1.1",
+        "type": "criterion",
+        "label": "REQ-1.1",
+        "status": "untested",
+        "data": {
+          "text": "WHEN a request has no `x-api-key` header or an unknown key, THE SYSTEM SHALL respond 401 and change nothing."
+        }
+      },
+      {
+        "id": "crit:REQ-1.2",
+        "type": "criterion",
+        "label": "REQ-1.2",
+        "status": "untested",
+        "data": {
+          "text": "WHEN a request uses a valid key, THE SYSTEM SHALL only read and change the items of that key's pantry."
+        }
+      },
+      {
+        "id": "crit:REQ-1.3",
+        "type": "criterion",
+        "label": "REQ-1.3",
+        "status": "untested",
+        "data": {
+          "text": "WHEN a request names an item id that belongs to another pantry, THE SYSTEM SHALL respond 404."
+        }
+      },
+      {
+        "id": "req:REQ-2",
+        "type": "requirement",
+        "label": "REQ-2 Add and remove items"
+      },
+      {
+        "id": "crit:REQ-2.1",
+        "type": "criterion",
+        "label": "REQ-2.1",
+        "status": "untested",
+        "data": {
+          "text": "WHEN a valid item with a name, quantity and expiry date is posted, THE SYSTEM SHALL store it and respond 201 with the item and a new id."
+        }
+      },
+      {
+        "id": "crit:REQ-2.2",
+        "type": "criterion",
+        "label": "REQ-2.2",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an item name is empty or longer than 60 characters after trimming, THE SYSTEM SHALL respond 400 with \"Name must be 1 to 60 characters\"."
+        }
+      },
+      {
+        "id": "crit:REQ-2.3",
+        "type": "criterion",
+        "label": "REQ-2.3",
+        "status": "untested",
+        "data": {
+          "text": "WHEN a quantity is not a whole number from 1 to 99, THE SYSTEM SHALL respond 400 with \"Quantity must be a whole number from 1 to 99\"."
+        }
+      },
+      {
+        "id": "crit:REQ-2.4",
+        "type": "criterion",
+        "label": "REQ-2.4",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an expiry date is not a real calendar date in YYYY-MM-DD form, THE SYSTEM SHALL respond 400 with \"Expiry date must be a real date (YYYY-MM-DD)\"."
+        }
+      },
+      {
+        "id": "crit:REQ-2.5",
+        "type": "criterion",
+        "label": "REQ-2.5",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an expiry date is more than 1095 days after today, THE SYSTEM SHALL respond 400 with \"Expiry date is too far ahead\"."
+        }
+      },
+      {
+        "id": "crit:REQ-2.6",
+        "type": "criterion",
+        "label": "REQ-2.6",
+        "status": "untested",
+        "data": {
+          "text": "WHEN a pantry already holds 200 items, THE SYSTEM SHALL refuse a new item with 409 and \"Pantry is full\"."
+        }
+      },
+      {
+        "id": "crit:REQ-2.7",
+        "type": "criterion",
+        "label": "REQ-2.7",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an item is deleted, THE SYSTEM SHALL respond 204 and stop listing it."
+        }
+      },
+      {
+        "id": "req:REQ-3",
+        "type": "requirement",
+        "label": "REQ-3 Warn before food expires"
+      },
+      {
+        "id": "crit:REQ-3.1",
+        "type": "criterion",
+        "label": "REQ-3.1",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an item's expiry date is before today, THE SYSTEM SHALL give it the status \"expired\"."
+        }
+      },
+      {
+        "id": "crit:REQ-3.2",
+        "type": "criterion",
+        "label": "REQ-3.2",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an item expires today or within the next 3 days, THE SYSTEM SHALL give it the status \"expiring\"."
+        }
+      },
+      {
+        "id": "crit:REQ-3.3",
+        "type": "criterion",
+        "label": "REQ-3.3",
+        "status": "untested",
+        "data": {
+          "text": "WHEN an item expires more than 3 days after today, THE SYSTEM SHALL give it the status \"fresh\"."
+        }
+      },
+      {
+        "id": "crit:REQ-3.4",
+        "type": "criterion",
+        "label": "REQ-3.4",
+        "status": "untested",
+        "data": {
+          "text": "WHEN the expiring list is requested with `days` from 0 to 30, THE SYSTEM SHALL list the items that expire from today to that many days ahead, soonest first."
+        }
+      },
+      {
+        "id": "crit:REQ-3.5",
+        "type": "criterion",
+        "label": "REQ-3.5",
+        "status": "untested",
+        "data": {
+          "text": "WHEN the expiring list is requested with `days` outside 0 to 30 or not a whole number, THE SYSTEM SHALL respond 400."
+        }
+      },
+      {
+        "id": "req:REQ-4",
+        "type": "requirement",
+        "label": "REQ-4 Use up items"
+      },
+      {
+        "id": "crit:REQ-4.1",
+        "type": "criterion",
+        "label": "REQ-4.1",
+        "status": "untested",
+        "data": {
+          "text": "WHEN some of an item is used, THE SYSTEM SHALL lower its quantity by the amount used."
+        }
+      },
+      {
+        "id": "crit:REQ-4.2",
+        "type": "criterion",
+        "label": "REQ-4.2",
+        "status": "untested",
+        "data": {
+          "text": "WHEN the amount used equals the quantity left, THE SYSTEM SHALL remove the item."
+        }
+      },
+      {
+        "id": "crit:REQ-4.3",
+        "type": "criterion",
+        "label": "REQ-4.3",
+        "status": "untested",
+        "data": {
+          "text": "WHEN the amount used is more than the quantity left or less than 1, THE SYSTEM SHALL respond 400 and leave the quantity unchanged."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.1",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.2",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-1",
+        "to": "crit:REQ-1.3",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.1",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.2",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.3",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.4",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.5",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.6",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-2",
+        "to": "crit:REQ-2.7",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.1",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.2",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.3",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.4",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-3",
+        "to": "crit:REQ-3.5",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-4",
+        "to": "crit:REQ-4.1",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-4",
+        "to": "crit:REQ-4.2",
+        "type": "has"
+      },
+      {
+        "from": "req:REQ-4",
+        "to": "crit:REQ-4.3",
+        "type": "has"
+      }
+    ]
+  },
+  "suggestions": [],
+  "unlinkedTests": 1,
+  "warnings": [
+    "Stryker seems to have stopped at the first failing test (bail). Set \"disableBail\": true so TraceLoop can tell which promise caught each mutant."
+  ],
+  "durationMs": 23
+}
