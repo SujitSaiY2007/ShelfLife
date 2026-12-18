@@ -8,6 +8,8 @@ export interface Item {
   expiresOn: string;
 }
 
+export type Status = 'expired' | 'expiring' | 'fresh';
+
 export interface NewItem {
   name: string;
   quantity: number;
@@ -44,6 +46,20 @@ export class PantryStore {
   get(pantry: string, id: string): Item {
     const item = this.itemsOf(pantry).get(id);
     if (!item) throw new HttpError(404, 'Item not found');
+    return item;
+  }
+
+  /** Uses `amount` of an item (REQ-4). Using all of it removes the item; returns undefined then. */
+  use(pantry: string, id: string, amount: unknown): Item | undefined {
+    const item = this.get(pantry, id);
+    if (!Number.isInteger(amount) || (amount as number) < 1 || (amount as number) > item.quantity) {
+      throw new HttpError(400, `Amount must be a whole number from 1 to ${item.quantity}`);
+    }
+    if (amount === item.quantity) {
+      this.remove(pantry, id);
+      return undefined;
+    }
+    item.quantity -= amount as number;
     return item;
   }
 
