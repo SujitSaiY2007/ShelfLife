@@ -2,14 +2,18 @@
 import { createServer, type Server } from 'node:http';
 import { pantryFor, parseKeys } from './auth.js';
 import { HttpError, readJson, send } from './http.js';
-import { PantryStore, type NewItem } from './pantry.js';
+import { PantryStore } from './pantry.js';
+import { validateItem } from './validate.js';
 
 export interface AppOptions {
+  /** Current time. Tests pass a fixed clock. */
+  now?: () => Date;
   /** API keys as "key:pantry" pairs, comma-separated. Defaults to SHELFLIFE_KEYS. */
   keys?: string;
 }
 
 export function createApp(options: AppOptions = {}): Server {
+  const now = options.now ?? (() => new Date());
   const keys = parseKeys(options.keys ?? process.env.SHELFLIFE_KEYS);
   const store = new PantryStore();
 
@@ -21,8 +25,7 @@ export function createApp(options: AppOptions = {}): Server {
 
       const pantry = pantryFor(keys, req.headers['x-api-key']);
       if (path === '/items' && req.method === 'POST') {
-        const body = (await readJson(req)) as NewItem;
-        return send(res, 201, store.add(pantry, { name: body.name, quantity: body.quantity, expiresOn: body.expiresOn }));
+        return send(res, 201, store.add(pantry, validateItem(await readJson(req), now())));
       }
       if (path === '/items' && req.method === 'GET') return send(res, 200, store.list(pantry));
 

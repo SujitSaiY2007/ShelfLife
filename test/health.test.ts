@@ -22,9 +22,8 @@ test('unknown routes and methods answer 404 "Not found"', async () => {
   }
 });
 
-test('a body that is not JSON answers 400, and a crash answers 500', async () => {
+test('a body that is not JSON answers 400', async () => {
   const api = await startApp();
   expect(await api.request('POST', '/items', { key: HOME, raw: '{oops' })).toMatchObject({ status: 400, body: { error: 'Body must be JSON' } });
   expect(await api.request('POST', '/items', { key: HOME, raw: '' })).toMatchObject({ status: 400, body: { error: 'Body must be JSON' } });
-  expect(await api.request('POST', '/items', { key: HOME, raw: 'null' })).toMatchObject({ status: 500, body: { error: 'Internal error' } });
 });
