@@ -30,3 +30,12 @@ npm test
 
 The promises ShelfLife keeps are in [requirements.md](requirements.md). Each test
 names the promise it proves, and TraceLoop checks every pull request against them.
+
+**Live Promise Map:** https://sujitsaiy2007.github.io/ShelfLife/
+
+## What TraceLoop caught
+
+18 of 18 promises are kept on main, with a mutation score of 95.7%. Getting there was not automatic:
+
+- **PR 3:** ordinary tests passed, but TraceLoop failed the check because 5 touched promises were Weak (mutants in the routing code survived). Stronger tests were pushed and the check passed.
+- **PR 5:** TraceLoop failed the check twice (REQ-3.4 and REQ-3.5 Weak), first for an unpinned route method, then for a redundant sort tie-break and an unreachable null check. Both were fixed before merge.
