@@ -1,17 +1,17 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-21T13:43:17.344Z",
+  "generatedAt": "2026-12-21T13:46:57.451Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/ShelfLife",
-    "sha": "fb5a66bd5071e1d2f6699627a7a84aa820fcff47",
+    "sha": "8375926daef08e34701c09f74c81d977636c74cc",
     "ref": "refs/heads/main",
     "branch": "main",
     "event": "push",
-    "baseSha": "83d19c89381aaae7e5f46c53d1c05f1ba4e801a7"
+    "baseSha": "fb5a66bd5071e1d2f6699627a7a84aa820fcff47"
   },
   "summary": {
     "total": 18,
@@ -23,7 +23,7 @@
       "untested": 0,
       "reverify": 0
     },
-    "touched": 18
+    "touched": 0
   },
   "gate": {
     "passed": true,
@@ -273,10 +273,8 @@
           "message": "its tests caught 17 of the 68 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -492,10 +490,8 @@
           "message": "its tests caught 25 of the 151 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -718,10 +714,8 @@
           "message": "its tests caught 33 of the 188 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -942,10 +936,8 @@
           "message": "its tests caught 31 of the 173 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1180,10 +1172,8 @@
           "message": "its tests caught 22 of the 143 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1413,10 +1403,8 @@
           "message": "its tests caught 22 of the 143 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1637,10 +1625,8 @@
           "message": "its tests caught 17 of the 142 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -1874,10 +1860,8 @@
           "message": "its tests caught 15 of the 143 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -2107,10 +2091,8 @@
           "message": "its tests caught 25 of the 156 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -2337,10 +2319,8 @@
           "message": "its tests caught 46 of the 194 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -2566,11 +2546,8 @@
           "message": "its tests caught 42 of the 174 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-3.1 an item that expired before today is \"expired\"\" changed",
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -2808,11 +2785,8 @@
           "message": "its tests caught 46 of the 175 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-3.2 an item that expires today or within 3 days is \"expiring\"\" changed",
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -3050,11 +3024,8 @@
           "message": "its tests caught 44 of the 174 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-3.3 an item that expires more than 3 days ahead is \"fresh\"\" changed",
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -3334,12 +3305,8 @@
           "message": "its tests caught 68 of the 233 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-3.4 the expiring list shows today to `days` ahead, soonest first\" changed",
-        "test \"REQ-3.4 REQ-3.5 the expiring list answers only GET /items/expiring\" changed",
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -3618,12 +3585,8 @@
           "message": "its tests caught 39 of the 230 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-3.5 `days` outside 0 to 30 or not a whole number answers 400\" changed",
-        "test \"REQ-3.4 REQ-3.5 the expiring list answers only GET /items/expiring\" changed",
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -3901,13 +3864,8 @@
           "message": "its tests caught 55 of the 211 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-4.1 using some of an item lowers its quantity by that amount\" changed",
-        "test \"REQ-4.1 REQ-4.2 REQ-4.3 the use route answers only POST /items/:id/use\" changed",
-        "test \"REQ-4.1 REQ-4.2 REQ-4.3 ids with more than one digit work too\" changed",
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -4187,13 +4145,8 @@
           "message": "its tests caught 59 of the 216 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-4.2 using all that is left removes the item\" changed",
-        "test \"REQ-4.1 REQ-4.2 REQ-4.3 the use route answers only POST /items/:id/use\" changed",
-        "test \"REQ-4.1 REQ-4.2 REQ-4.3 ids with more than one digit work too\" changed",
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     },
     {
@@ -4490,13 +4443,8 @@
           "message": "its tests caught 60 of the 211 mutants they ran"
         }
       ],
-      "touched": true,
-      "touchReasons": [
-        "test \"REQ-4.3 an amount over what is left or under 1 answers 400 and changes nothing\" changed",
-        "test \"REQ-4.1 REQ-4.2 REQ-4.3 the use route answers only POST /items/:id/use\" changed",
-        "test \"REQ-4.1 REQ-4.2 REQ-4.3 ids with more than one digit work too\" changed",
-        "code it runs changed (src/app.ts)"
-      ],
+      "touched": false,
+      "touchReasons": [],
       "blocking": false
     }
   ],
@@ -6970,5 +6918,5 @@
   ],
   "unlinkedTests": 3,
   "warnings": [],
-  "durationMs": 79
+  "durationMs": 61
 }
