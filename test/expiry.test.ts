@@ -72,3 +72,18 @@ test('REQ-3.5 `days` outside 0 to 30 or not a whole number answers 400', async (
   expect((await api.request('GET', '/items/expiring?days=30', { key: HOME })).status).toBe(200);
   expect((await api.request('GET', '/items/expiring?days=0', { key: HOME })).status).toBe(200);
 });
+
+test('REQ-3.4 REQ-3.5 the expiring list answers only GET /items/expiring', async () => {
+  const api = await startApp();
+  await add(api, 'Milk', 1);
+  for (const [method, path] of [
+    ['POST', '/items/expiring?days=5'],
+    ['PUT', '/items/expiring?days=5'],
+    ['DELETE', '/items/expiring?days=5'],
+    ['PUT', '/items?days=5'],
+    ['GET', '/items/expiring/more?days=5'],
+    ['GET', '/expiring?days=5'],
+  ]) {
+    expect(await api.request(method, path, { key: HOME }), `${method} ${path}`).toMatchObject({ status: 404 });
+  }
+});
