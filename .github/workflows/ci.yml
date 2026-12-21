@@ -40,4 +40,5 @@ jobs:
           junit: reports/junit.xml
           mutation: reports/mutation/mutation.json
           block-on-weak: 'true'                         # a touched promise must be proven, not just passing
+          dashboard-url: https://sujitsaiy2007.github.io/ShelfLife/
           llm-api-key: ${{ secrets.GEMINI_API_KEY }}   # optional: AI explainer (advice only)
