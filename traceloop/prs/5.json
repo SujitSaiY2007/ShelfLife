@@ -1,13 +1,13 @@
 {
   "schema": "traceloop/report@1",
-  "generatedAt": "2026-12-21T13:35:24.107Z",
+  "generatedAt": "2026-12-21T13:39:58.889Z",
   "tool": {
     "name": "traceloop",
     "version": "0.1.0"
   },
   "run": {
     "repo": "SujitSaiY2007/ShelfLife",
-    "sha": "5116b4e9ba889390e21643f9b7b695de693369ce",
+    "sha": "d8e9e96436ea2eb07f2dc131bac9a03d56488ce7",
     "ref": "refs/pull/5/merge",
     "branch": "claude/project-thread-xvdxti",
     "pr": 5,
@@ -16,10 +16,10 @@
   },
   "summary": {
     "total": 18,
-    "kept": 16,
+    "kept": 18,
     "byStatus": {
-      "verified": 16,
-      "weak": 2,
+      "verified": 18,
+      "weak": 0,
       "failing": 0,
       "untested": 0,
       "reverify": 0
@@ -27,29 +27,18 @@
     "touched": 18
   },
   "gate": {
-    "passed": false,
-    "blocking": [
-      {
-        "id": "REQ-3.4",
-        "status": "weak",
-        "reason": "Weak, and this repo blocks on deterministic Weak"
-      },
-      {
-        "id": "REQ-3.5",
-        "status": "weak",
-        "reason": "Weak, and this repo blocks on deterministic Weak"
-      }
-    ],
+    "passed": true,
+    "blocking": [],
     "notBlocking": [],
     "blockOnWeak": true
   },
   "mutation": {
     "available": true,
-    "mutants": 285,
-    "killed": 271,
-    "survived": 10,
+    "mutants": 278,
+    "killed": 266,
+    "survived": 8,
     "noCoverage": 4,
-    "score": 95.1
+    "score": 95.7
   },
   "ai": {
     "enabled": false,
@@ -3096,9 +3085,9 @@
           "value": "30"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "code behind it changed and 1 of 88 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -3343,14 +3332,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 72 of the 240 mutants they ran"
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/expiry.ts:27",
-          "message": "code behind it changed and 1 of 88 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 68 of the 233 mutants they ran"
         }
       ],
       "touched": true,
@@ -3359,8 +3341,7 @@
         "test \"REQ-3.4 REQ-3.5 the expiring list answers only GET /items/expiring\" changed",
         "code it runs changed (src/app.ts)"
       ],
-      "blocking": true,
-      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+      "blocking": false
     },
     {
       "id": "REQ-3.5",
@@ -3397,9 +3378,9 @@
           "value": "400"
         }
       ],
-      "status": "weak",
+      "status": "verified",
       "reasons": [
-        "code behind it changed and 1 of 81 mutants on the changed lines survived (stale evidence)"
+        "every linked test passed and no evidence check found a problem"
       ],
       "tests": [
         {
@@ -3635,14 +3616,7 @@
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true,
-          "message": "its tests caught 40 of the 233 mutants they ran"
-        },
-        {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/expiry.ts:32",
-          "message": "code behind it changed and 1 of 81 mutants on the changed lines survived (stale evidence)"
+          "message": "its tests caught 39 of the 230 mutants they ran"
         }
       ],
       "touched": true,
@@ -3651,8 +3625,7 @@
         "test \"REQ-3.4 REQ-3.5 the expiring list answers only GET /items/expiring\" changed",
         "code it runs changed (src/app.ts)"
       ],
-      "blocking": true,
-      "blockReason": "Weak, and this repo blocks on deterministic Weak"
+      "blocking": false
     },
     {
       "id": "REQ-4.1",
@@ -5321,7 +5294,7 @@
         "id": "crit:REQ-3.4",
         "type": "criterion",
         "label": "REQ-3.4",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN the expiring list is requested with `days` from 0 to 30, THE SYSTEM SHALL list the items that expire from today to that many days ahead, soonest first."
         }
@@ -5395,7 +5368,7 @@
       {
         "id": "ev:REQ-3.4:2",
         "type": "evidence",
-        "label": "its tests caught 72 of the 240 mutants they ran",
+        "label": "its tests caught 68 of the 233 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
@@ -5403,21 +5376,10 @@
         }
       },
       {
-        "id": "ev:REQ-3.4:3",
-        "type": "evidence",
-        "label": "code behind it changed and 1 of 88 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/expiry.ts:27"
-        }
-      },
-      {
         "id": "crit:REQ-3.5",
         "type": "criterion",
         "label": "REQ-3.5",
-        "status": "weak",
+        "status": "verified",
         "data": {
           "text": "WHEN the expiring list is requested with `days` outside 0 to 30 or not a whole number, THE SYSTEM SHALL respond 400."
         }
@@ -5442,22 +5404,11 @@
       {
         "id": "ev:REQ-3.5:2",
         "type": "evidence",
-        "label": "its tests caught 40 of the 233 mutants they ran",
+        "label": "its tests caught 39 of the 230 mutants they ran",
         "data": {
           "kind": "mutants-killed",
           "severity": "info",
           "deterministic": true
-        }
-      },
-      {
-        "id": "ev:REQ-3.5:3",
-        "type": "evidence",
-        "label": "code behind it changed and 1 of 81 mutants on the changed lines survived (stale evidence)",
-        "data": {
-          "kind": "stale-code",
-          "severity": "problem",
-          "deterministic": true,
-          "at": "src/expiry.ts:32"
         }
       },
       {
@@ -6440,11 +6391,6 @@
         "type": "evidence"
       },
       {
-        "from": "crit:REQ-3.4",
-        "to": "ev:REQ-3.4:3",
-        "type": "evidence"
-      },
-      {
         "from": "req:REQ-3",
         "to": "crit:REQ-3.5",
         "type": "has"
@@ -6542,11 +6488,6 @@
       {
         "from": "crit:REQ-3.5",
         "to": "ev:REQ-3.5:2",
-        "type": "evidence"
-      },
-      {
-        "from": "crit:REQ-3.5",
-        "to": "ev:REQ-3.5:3",
         "type": "evidence"
       },
       {
@@ -6991,7 +6932,7 @@
       "test": "the health check answers 200 to GET only",
       "testFile": "test/health.test.ts",
       "criterion": "REQ-3.5",
-      "overlap": 0.25,
+      "overlap": 0.26,
       "sharedLines": 9,
       "basis": "coverage"
     },
@@ -6999,7 +6940,7 @@
       "test": "unknown routes and methods answer 404 \"Not found\"",
       "testFile": "test/health.test.ts",
       "criterion": "REQ-3.5",
-      "overlap": 0.46,
+      "overlap": 0.47,
       "sharedLines": 8,
       "basis": "coverage"
     },
@@ -7030,5 +6971,5 @@
   ],
   "unlinkedTests": 3,
   "warnings": [],
-  "durationMs": 64
+  "durationMs": 66
 }
