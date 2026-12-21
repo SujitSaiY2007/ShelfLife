@@ -1,0 +1,25 @@
+name: traceloop-dashboard
+# Added by `traceloop init`. Builds the Promise Map from the traceloop-data branch
+# after each TraceLoop run on main and publishes it to GitHub Pages.
+# One-time setting: Settings > Pages > Source: GitHub Actions.
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  promise-map:
+    uses: SujitSaiY2007/TraceLoop/.github/workflows/promise-map.yml@main
+    with:
+      traceloop-ref: main
