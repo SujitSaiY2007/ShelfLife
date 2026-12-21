@@ -24,12 +24,12 @@ export function expiringWithin(items: Item[], days: number, now: Date): Item[] {
       const left = daysLeft(item, now);
       return left >= 0 && left <= days;
     })
-    .sort((a, b) => daysLeft(a, now) - daysLeft(b, now) || Number(a.id) - Number(b.id));
+    .sort((a, b) => daysLeft(a, now) - daysLeft(b, now)); // stable: items on the same day stay in the order they were added
 }
 
 /** The `days` query value, or undefined when it is not a whole number from 0 to 30. */
-export function parseDays(text: string | null): number | undefined {
-  if (text === null || !/^\d+$/.test(text)) return undefined;
+export function parseDays(text: string): number | undefined {
+  if (!/^\d+$/.test(text)) return undefined;
   const days = Number(text);
   return days <= MAX_WINDOW_DAYS ? days : undefined;
 }
